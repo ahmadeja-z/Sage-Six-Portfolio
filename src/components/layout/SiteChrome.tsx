@@ -15,6 +15,7 @@ export function SiteHeader() {
 const LIGHT_THEME_ROUTES = new Set([
   "/",
   "/expertise",
+  "/seo",
   "/work",
   "/work/speezu",
   "/work/durafoam-3d-foam-configurator-shopify",
