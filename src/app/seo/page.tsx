@@ -34,7 +34,7 @@ export default function SeoPage() {
           <p className={styles.label}>Woking, Surrey</p>
           <h1>SEO for businesses that rely on local enquiries</h1>
           <p>Which service would you like to sell more of, and where? We start there. Our Woking team checks what people search for, which page they reach and what gets in the way of an enquiry.</p>
-          <Link className="s6-button" href="/contact">Request an SEO review</Link>
+          <Link className="s6-button" href="/contact?service=seo">Request an SEO review</Link>
         </header>
         <section>
           <h2>What we check first</h2>
@@ -59,7 +59,8 @@ export default function SeoPage() {
           <h2>What to send us</h2>
           <div>
             <p>Share your website address, the service you want to grow and the towns you cover. If enquiries fell after a redesign, include the launch date so we can check for missing pages and lost links.</p>
-            <Link className="s6-button" href="/contact">Discuss your website</Link>
+            <p>Planning a rebuild? Explore <Link href="/web-design-woking">web design in Woking</Link> or <Link href="/website-development-surrey">website development in Surrey</Link> before changing your URLs.</p>
+            <Link className="s6-button" href="/contact?service=seo">Discuss your SEO</Link>
           </div>
         </section>
       </article>
