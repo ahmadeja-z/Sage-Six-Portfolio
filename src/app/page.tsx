@@ -4,22 +4,22 @@ import { getPublishedInsights } from "@/data/insights";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Sage Six | Mobile App & Website Development" },
+  title: { absolute: "SEO, Web Design & App Development in Woking | Sage Six" },
   description:
-    "Sage Six provides mobile app development, website development, custom software and ongoing technical support. Explore our work and discuss your project.",
+    "Woking-based Sage Six builds websites and mobile apps, fixes technical SEO issues and tracks enquiries for UK businesses. See our work or request an SEO review.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Sage Six | Mobile App & Website Development",
+    title: "SEO, Web Design & App Development in Woking | Sage Six",
     description:
-      "Sage Six provides mobile app development, website development, custom software and ongoing technical support.",
+      "Explore technical SEO, web design and mobile app development from Sage Six in Woking, Surrey.",
     url: siteConfig.url,
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sage Six | Mobile App & Website Development",
+    title: "SEO, Web Design & App Development in Woking | Sage Six",
     description:
-      "Sage Six provides mobile app development, website development, custom software and ongoing technical support.",
+      "Explore technical SEO, web design and mobile app development from Sage Six in Woking, Surrey.",
   },
 };
 
