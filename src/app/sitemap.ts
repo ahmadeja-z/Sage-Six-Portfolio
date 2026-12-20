@@ -7,6 +7,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${siteConfig.url}/`, changeFrequency: "weekly", priority: 1 },
     { url: `${siteConfig.url}/seo`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${siteConfig.url}/web-design-woking`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${siteConfig.url}/website-development-surrey`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${siteConfig.url}/work`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${siteConfig.url}/expertise`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteConfig.url}/company`, changeFrequency: "monthly", priority: 0.7 },

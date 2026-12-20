@@ -1,5 +1,6 @@
 "use client";
 
+import { enquiryFields } from "@/lib/enquiry-services";
 import { useEffect, useState } from "react";
 
 const key = "s6-analytics";
@@ -51,17 +52,27 @@ export function Analytics() {
       script.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
       document.head.appendChild(script);
     }
-    const lead = () => w.gtag?.("event", "generate_lead", { send_to: id });
-    const email = (event: MouseEvent) => {
+    const lead = (event: Event) => {
+      const fields = (event as CustomEvent).detail;
+      w.gtag?.("event", "generate_lead", {
+        send_to: id, ...enquiryFields(fields?.service_id, fields?.enquiry_type),
+      });
+    };
+    const linkClick = (event: MouseEvent) => {
+      const link = event.target instanceof Element ? event.target.closest("a") : null;
+      if (link?.origin === location.origin && link.pathname === "/contact") {
+        const service = new URL(link.href).searchParams.get("service");
+        w.gtag?.("event", "enquiry_click", { send_to: id, service_id: enquiryFields(service).service_id });
+      }
       if (event.target instanceof Element && event.target.closest('a[href^="mailto:"]')) {
         w.gtag?.("event", "email_click", { send_to: id });
       }
     };
     window.addEventListener("s6:lead", lead);
-    document.addEventListener("click", email);
+    document.addEventListener("click", linkClick);
     return () => {
       window.removeEventListener("s6:lead", lead);
-      document.removeEventListener("click", email);
+      document.removeEventListener("click", linkClick);
     };
   }, [choice]);
 

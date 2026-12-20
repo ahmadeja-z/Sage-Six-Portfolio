@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ArrowUpRight, Check, ChevronDown } from "lucide-react";
 import { submitLead } from "@/lib/lead";
 import { enquiryTypes, enquiryMessageHelpers } from "@/lib/site";
-import { services } from "@/data/content";
+import { enquiryServices as services } from "@/lib/enquiry-services";
 import { cn } from "@/lib/utils";
 
 type FormState = {
@@ -66,7 +66,7 @@ export function ContactForm({
   const [errors, setErrors] = useState<Errors>({});
   const [showValidationSummary, setShowValidationSummary] = useState(false);
   const [status, setStatus] = useState<Status>({ kind: "idle" });
-  const [showDetails, setShowDetails] = useState(false);
+  const [showDetails, setShowDetails] = useState(initialService === "seo");
   // Honeypot: off-screen field a real visitor never sees or fills. If it
   // arrives populated, we quietly no-op instead of calling the API — bots
   // that fill every field get a fake success, not a hint they were caught.
@@ -86,6 +86,7 @@ export function ContactForm({
   }, [status.kind]);
 
   function setField<K extends keyof FormState>(key: K, value: string) {
+    if (key === "service" && value === "seo") setShowDetails(true);
     setForm((f) => ({ ...f, [key]: value }));
     if (errors[key]) setErrors((e) => ({ ...e, [key]: undefined }));
   }
@@ -190,7 +191,9 @@ export function ContactForm({
     );
   }
 
-  const messageHelper = enquiryMessageHelpers[form.enquiryType] ?? enquiryMessageHelpers.new;
+  const messageHelper = form.service === "seo"
+    ? "Which service do you want to promote, where do you work and what would count as a good enquiry?"
+    : enquiryMessageHelpers[form.enquiryType] ?? enquiryMessageHelpers.general;
   const inputClass = (hasError?: string) =>
     cn(
       "w-full rounded-[10px] border bg-white px-4 py-3.5 text-[15px] text-[color:var(--s6-navy)] placeholder:text-[color:var(--s6-muted)] transition-colors duration-200",
@@ -202,7 +205,7 @@ export function ContactForm({
 
   return (
     <form onSubmit={onSubmit} noValidate className="s6-contact-card p-6 md:p-10">
-      <h2 className="s6-contact-form-heading">Tell us how we can help.</h2>
+      <h2 className="s6-contact-form-heading">{form.service === "seo" ? "Request an SEO review" : "Tell us how we can help."}</h2>
       <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[color:var(--s6-body)]">
         A short outline is enough to start. Share what you want to achieve, what
         already exists and where you need help.
@@ -409,10 +412,10 @@ export function ContactForm({
               <div className="mt-5 grid gap-6 sm:grid-cols-3">
                 <div>
                   <label htmlFor="websiteLink" className={labelClass}>
-                    Existing website or app link
+                    {form.service === "seo" ? "Website for review (optional)" : "Existing website or app link"}
                   </label>
                   <input
-                    id="websiteLink"
+                    id="websiteLink" autoComplete="url"
                     type="url"
                     value={form.websiteLink}
                     onChange={(e) => setField("websiteLink", e.target.value)}

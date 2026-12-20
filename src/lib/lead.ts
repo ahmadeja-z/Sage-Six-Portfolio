@@ -1,3 +1,4 @@
+import { enquiryFields } from "./enquiry-services";
 import type { LeadPayload } from "@/types";
 
 export type LeadResultCode =
@@ -39,7 +40,11 @@ export async function submitLead(payload: LeadPayload): Promise<LeadResult> {
       | null;
 
     if (res.ok && data?.success) {
-      if (data.reference && typeof window !== "undefined") window.dispatchEvent(new Event("s6:lead"));
+      if (typeof data.reference === "string" && data.reference.trim() && typeof window !== "undefined") {
+        window.dispatchEvent(new CustomEvent("s6:lead", {
+          detail: enquiryFields(payload.service, payload.enquiryType),
+        }));
+      }
       return { ok: true, code: "ok", message: "Your enquiry has been submitted." };
     }
 

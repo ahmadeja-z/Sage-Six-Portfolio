@@ -13,7 +13,7 @@ describe("Sage Six discovery", () => {
   });
   it("includes each public route once, without build-time modification dates", () => {
     const paths = [
-      "/", "/seo", "/work", "/expertise", "/company", "/insights", "/contact",
+      "/", "/seo", "/web-design-woking", "/website-development-surrey", "/work", "/expertise", "/company", "/insights", "/contact",
       ...projects.map(p => "/work/" + p.slug),
       ...getPublishedInsights().map(p => "/insights/" + p.slug),
     ];

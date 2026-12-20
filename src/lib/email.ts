@@ -1,6 +1,6 @@
 import type { LeadPayload } from "@/types";
 import { enquiryTypes } from "@/lib/site";
-import { services } from "@/data/content";
+import { enquiryServices as services } from "@/lib/enquiry-services";
 
 const SERVICE_LABELS: Record<string, string> = Object.fromEntries(
   services.map((s) => [s.anchor, s.title]),

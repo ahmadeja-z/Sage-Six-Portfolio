@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/site";
-import { services } from "@/data/content";
+import { enquiryServices as services } from "@/lib/enquiry-services";
 import { getProject } from "@/data/projects";
 import { ContactPageContent } from "@/components/contact/ContactPageContent";
 
@@ -9,7 +9,7 @@ type ContactPageProps = { searchParams: Promise<{ service?: string | string[] }>
 export const metadata: Metadata = {
   title: { absolute: "Contact Sage Six | App, Web & Software Development" },
   description:
-    "Contact Sage Six to discuss mobile apps, website development, custom software, technical support or developer team extension. Tell us what your business needs.",
+    "Contact Sage Six to discuss SEO, mobile apps, website development, custom software, technical support or developer team extension. Tell us what your business needs.",
   alternates: { canonical: "/contact" },
   openGraph: {
     title: "Contact Sage Six | App, Web & Software Development",
@@ -56,7 +56,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <ContactPageContent service={service} enquiryType={enquiryType} workProjects={workProjects} />
+      <ContactPageContent key={service} service={service} enquiryType={enquiryType} workProjects={workProjects} />
     </>
   );
 }
