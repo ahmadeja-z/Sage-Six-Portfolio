@@ -139,15 +139,15 @@ export function ContactPageContent({
           </Reveal>
           <Reveal entrance delay={0.1}>
             <h1 id="contact-heading" className="s6-contact-heading">
-              Let&apos;s talk about your next project.
+              {service === "seo" ? "Where are you losing enquiries?" : "Let’s talk about your next project."}
             </h1>
           </Reveal>
           <Reveal entrance delay={0.18}>
             <p className="s6-work-hero-lead">
-              Planning a mobile app, a new website or improvements to an existing
+              {service === "seo" ? "Share your website and the areas you serve. If traffic or enquiries dropped, tell us when it started so we can narrow down what changed." : <>Planning a mobile app, a new website or improvements to an existing
               platform? Tell us what you need. Sage Six can help with product
               development, ongoing software support and additional development
-              expertise for your team.
+              expertise for your team.</>}
             </p>
           </Reveal>
           <Reveal entrance delay={0.26}>
