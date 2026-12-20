@@ -58,7 +58,7 @@ export const insights: Insight[] = [
       "A practical breakdown of mobile app development cost — scope, user roles, backend, payments, testing and maintenance — and how to plan an app budget.",
     featured: true,
     published: true,
-    relatedArticles: ["idea-to-mvp-development-guide", "flutter-vs-react-native"],
+    relatedArticles: ["idea-to-mvp-development-guide", "flutter-vs-react-native", "mobile-app-development-timeline"],
     relatedCaseStudy: "speezu",
     relatedService: "Mobile App Development",
     tags: ["mobile app development cost", "app development budget", "custom mobile app development"],
@@ -101,7 +101,7 @@ export const insights: Insight[] = [
     seoDescription:
       "A practical MVP development guide — define the problem, validate assumptions, prioritise features and release a production-ready MVP you can learn from.",
     published: true,
-    relatedArticles: ["mobile-app-development-cost", "choose-software-development-partner"],
+    relatedArticles: ["mobile-app-development-cost", "choose-software-development-partner", "mobile-app-development-brief"],
     relatedService: "MVP Development",
     tags: ["MVP development guide", "minimum viable product", "startup app development"],
   },
@@ -556,7 +556,7 @@ export const insights: Insight[] = [
     seoDescription:
       "A practical Flutter suitability checklist for business apps — platforms, interface needs, native features, package support and team skills.",
     published: true,
-    relatedArticles: ["flutter-vs-react-native", "mobile-app-development-cost"],
+    relatedArticles: ["flutter-vs-react-native", "mobile-app-development-cost", "speezu-commerce-delivery-platform"],
     relatedCaseStudy: "speezu",
     relatedService: "Mobile App Development",
     tags: ["Flutter for business apps", "cross-platform business app development", "Flutter app development"],
