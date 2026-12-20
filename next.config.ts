@@ -6,6 +6,12 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   async redirects() {
     return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www[.]sagesix[.]co[.]uk" }],
+        destination: "https://sagesix.co.uk/:path*",
+        permanent: true,
+      },
       { source: "/services", destination: "/expertise", permanent: true },
       { source: "/about", destination: "/company", permanent: true },
     ];
