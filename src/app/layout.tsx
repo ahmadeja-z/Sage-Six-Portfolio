@@ -118,6 +118,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               description:
                 "SageSix builds digital products that move businesses forward. Software, AI and product development.",
               knowsAbout: [
+                "Search Engine Optimisation",
                 "Software Development",
                 "AI Solutions",
                 "Mobile Development",
