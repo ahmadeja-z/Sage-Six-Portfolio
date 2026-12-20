@@ -541,8 +541,9 @@ export function HomePageContent({ articles }: { articles: HomeInsight[] }) {
           </h1>
           <Reveal entrance delay={0.34}>
             <p className="s6-hero-description">
-              Sage Six designs and engineers digital products that help growing
-              businesses operate, sell, and scale.
+              We build websites and apps in Woking, Surrey. Our{" "}
+              <Link href="/seo" style={{ textDecoration: "underline", textUnderlineOffset: "0.16em" }}>SEO team</Link>{" "}
+              helps customers find you and tracks which pages bring in enquiries.
             </p>
           </Reveal>
           <Reveal entrance delay={0.42}>

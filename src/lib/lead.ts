@@ -35,10 +35,11 @@ export async function submitLead(payload: LeadPayload): Promise<LeadResult> {
     clearTimeout(timer);
 
     const data = (await res.json().catch(() => null)) as
-      | { success?: boolean; code?: string; message?: string; field?: string; id?: string }
+      | { success?: boolean; reference?: string; code?: string; message?: string; field?: string; id?: string }
       | null;
 
     if (res.ok && data?.success) {
+      if (data.reference && typeof window !== "undefined") window.dispatchEvent(new Event("s6:lead"));
       return { ok: true, code: "ok", message: "Your enquiry has been submitted." };
     }
 

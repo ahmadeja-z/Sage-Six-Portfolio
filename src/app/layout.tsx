@@ -1,3 +1,4 @@
+import { Analytics } from "@/components/Analytics";
 import type { Metadata, Viewport } from "next";
 import dynamic from "next/dynamic";
 import { Geist_Mono, Inter, Space_Grotesk } from "next/font/google";
@@ -118,6 +119,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               description:
                 "SageSix builds digital products that move businesses forward. Software, AI and product development.",
               knowsAbout: [
+                "Search Engine Optimisation",
                 "Software Development",
                 "AI Solutions",
                 "Mobile Development",
@@ -136,6 +138,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
+        <Analytics />
         <AIProjectAssistant />
       </body>
     </html>
