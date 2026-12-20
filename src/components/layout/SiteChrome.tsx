@@ -16,6 +16,8 @@ const LIGHT_THEME_ROUTES = new Set([
   "/",
   "/expertise",
   "/seo",
+  "/web-design-woking",
+  "/website-development-surrey",
   "/work",
   "/work/speezu",
   "/work/durafoam-3d-foam-configurator-shopify",
