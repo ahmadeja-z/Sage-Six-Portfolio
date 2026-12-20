@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import type { EnquiryType, LeadPayload } from "@/types";
 import { enquiryTypes } from "@/lib/site";
-import { services } from "@/data/content";
+import { enquiryServices as services } from "@/lib/enquiry-services";
 import { sendEnquiryMail, sendClientConfirmationMail } from "@/lib/mail";
 import {
   buildEnquiryEmail,
