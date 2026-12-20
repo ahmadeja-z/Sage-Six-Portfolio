@@ -127,7 +127,11 @@ export function HomeFooter() {
               <p className="s6-eyebrow">Navigate</p>
             </Reveal>
             <ul>
-              {homeNavigation.map((item, i) => (
+              {[...homeNavigation,
+                { href: "/seo", label: "SEO in Woking" },
+                { href: "/web-design-woking", label: "Web design in Woking" },
+                { href: "/website-development-surrey", label: "Web development in Surrey" },
+              ].map((item, i) => (
                 <FooterNavItem key={item.href} href={item.href} label={item.label} index={i} />
               ))}
             </ul>
