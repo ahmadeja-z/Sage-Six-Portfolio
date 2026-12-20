@@ -8,7 +8,7 @@ export const siteConfig = {
   tagline: "Software. AI. Product. Built to scale.",
   message: "We build digital products that move businesses forward.",
   email: "hello@sagesix.co.uk",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://sagesix.com",
+  url: "https://sagesix.co.uk",
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/company/sagesix", icon: "linkedin" },
     { label: "Facebook", href: "https://www.facebook.com/sagesix", icon: "facebook" },
