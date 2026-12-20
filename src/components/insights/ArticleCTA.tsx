@@ -53,7 +53,18 @@ function CtaMotif() {
   );
 }
 
-export function ArticleCTA() {
+const actions = {
+  "mobile-app-development": ["Planning a mobile app?", "Tell us who will use it, what they need to do and which systems the app must connect to.", "Discuss your app"],
+  "website-development": ["Planning a new website?", "Share your current site, the customers you want to reach and what you want them to do next.", "Discuss your website"],
+  "web-applications": ["What does your team do manually?", "Walk us through one task and the systems involved. We can help you scope a portal or integration.", "Discuss your platform"],
+  "technical-support": ["Need help maintaining a site or app?", "Tell us what you run, what has changed and where you need support.", "Discuss maintenance"],
+  "product-design": ["What should your first release do?", "Describe the customer problem and the one outcome you want to test with a prototype.", "Discuss your idea"],
+};
+
+export function ArticleCTA({ service }: { service?: keyof typeof actions }) {
+  const [title, description, label] = service ? actions[service] : [
+    "Planning a digital product?", "Tell us what you want to build and where you need a development partner.", "Discuss your project",
+  ];
   return (
     <section className="s6-container s6-cta-wrap" aria-label="Start a project">
       <Reveal>
@@ -61,15 +72,12 @@ export function ArticleCTA() {
           <CtaMotif />
           <div>
             <p className="s6-eyebrow">Build with Sage Six</p>
-            <h2>Planning a digital product?</h2>
-            <p>
-              Sage Six designs and develops mobile applications, web platforms and
-              connected software systems built around real business requirements.
-            </p>
+            <h2>{title}</h2>
+            <p>{description}</p>
           </div>
           <Reveal delay={0.15} className="s6-cta-actions">
-            <Link href="/contact" className="s6-button s6-button-white">
-              Start a Project
+            <Link href={service ? "/contact?service=" + service : "/contact"} className="s6-button s6-button-white">
+              {label}
               <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
             <Link href="/work" className="s6-button s6-button-outline">

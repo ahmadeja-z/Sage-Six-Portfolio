@@ -5,7 +5,10 @@ import { getProject } from "@/data/projects";
 import { getRelatedInsights } from "@/data/insights";
 import { Reveal } from "@/components/home/motion";
 
-export function RelatedContent({ article }: { article: Insight }) {
+export function RelatedContent({ article, service }: { article: Insight; service?: string }) {
+  const destination = service === "website-development"
+    ? (article.slug === "website-development-brief" ? "/web-design-woking" : "/website-development-surrey")
+    : service ? "/expertise#" + service : "/contact";
   const related = getRelatedInsights(article.slug, 3);
   const caseStudy = article.relatedCaseStudy ? getProject(article.relatedCaseStudy) : undefined;
 
@@ -44,10 +47,10 @@ export function RelatedContent({ article }: { article: Insight }) {
             </Link>
           )}
           {article.relatedService && (
-            <Link href="/expertise" className="s6-about-proof-row">
+            <Link href={destination} className="s6-about-proof-row">
               <div className="s6-about-proof-copy">
                 <span className="s6-about-proof-category">Related service</span>
-                <h3>{article.relatedService}</h3>
+                <h3>{service === "technical-support" ? "Website and app maintenance" : article.relatedService}</h3>
               </div>
               <ArrowRight className="s6-about-proof-arrow h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
             </Link>

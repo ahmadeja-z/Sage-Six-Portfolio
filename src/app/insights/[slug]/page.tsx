@@ -69,6 +69,18 @@ export default async function ArticlePage({ params }: PageProps) {
   const article = getInsight(slug);
   if (!article || !article.published) notFound();
 
+  const topics: Record<string, React.ComponentProps<typeof ArticleCTA>["service"]> = {
+    "Mobile App Development": "mobile-app-development",
+    "Website Development": "website-development",
+    "Web Application Development": "web-applications",
+    "Healthcare Platform Development": "web-applications",
+    "E-Commerce & Delivery Development": "web-applications",
+    "MVP Development": "product-design",
+  };
+  const service = slug === "app-website-maintenance-checklist"
+    ? "technical-support"
+    : topics[article.relatedService ?? ""];
+
   const headings = getArticleHeadings(article.content);
   const url = `${siteConfig.url}/insights/${article.slug}`;
 
@@ -149,8 +161,8 @@ export default async function ArticlePage({ params }: PageProps) {
         </aside>
       </div>
 
-      <RelatedContent article={article} />
-      <ArticleCTA />
+      <RelatedContent article={article} service={service} />
+      <ArticleCTA service={service} />
     </div>
   );
 }
